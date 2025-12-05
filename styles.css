@@ -1,0 +1,770 @@
+/* Nexus Connecté - Styles */
+/* Nuit de l'Info 2025 - Thème cyberpunk/espace */
+
+:root {
+    --primary-color: #00d9ff;
+    --secondary-color: #ff00ff;
+    --accent-color: #7c3aed;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --bg-dark: #0a0a0f;
+    --bg-card: #1a1a2e;
+    --bg-input: #252541;
+    --text-light: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --glow-color: rgba(0, 217, 255, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Étoiles animées */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* Container principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(124, 58, 237, 0.2) 100%);
+    border-radius: 20px;
+    margin-bottom: 40px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.axolotl {
+    font-size: 3em;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.header h1 {
+    font-size: 2.5em;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+}
+
+.tagline {
+    color: var(--text-muted);
+    font-size: 1.1em;
+    margin-top: 10px;
+}
+
+/* Main Content */
+.main-content {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 40px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+}
+
+.intro-text {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.intro-text h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.8em;
+}
+
+/* Form */
+.nexus-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-section {
+    margin-bottom: 30px;
+    padding: 25px;
+    background: rgba(37, 37, 65, 0.5);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.form-section:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+}
+
+.section-title {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.4em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-light);
+    font-size: 1em;
+}
+
+.form-label .icon {
+    font-size: 1.3em;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-light);
+    font-size: 1em;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px var(--glow-color);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Boutons de montant */
+.montant-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.montant-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 20px;
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-light);
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.montant-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
+}
+
+.montant-btn.active {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* Checkboxes */
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-label:hover {
+    background: rgba(0, 217, 255, 0.1);
+}
+
+.form-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+/* Bouton de soumission */
+.form-actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.submit-btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 25px rgba(0, 217, 255, 0.4);
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(0, 217, 255, 0.6);
+}
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Classes utilitaires */
+.hidden {
+    display: none !important;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page de confirmation */
+.confirmation-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.confirmation-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 50px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 5em;
+    margin-bottom: 30px;
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.confirmation-message {
+    margin-bottom: 40px;
+}
+
+.confirmation-message h2 {
+    color: var(--primary-color);
+    font-size: 2.2em;
+    margin-bottom: 20px;
+}
+
+.confirmation-message p {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: var(--text-light);
+}
+
+.year-highlight {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(0, 217, 255, 0.2));
+    padding: 30px;
+    border-radius: 15px;
+    margin: 40px 0;
+    border: 2px solid var(--accent-color);
+}
+
+.year-highlight h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.year-message {
+    font-size: 1.1em;
+    line-height: 1.7;
+}
+
+.next-steps {
+    text-align: left;
+    margin: 40px 0;
+}
+
+.next-steps h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.steps-list {
+    list-style: none;
+    padding: 0;
+}
+
+.steps-list li {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: rgba(37, 37, 65, 0.5);
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.steps-list li:hover {
+    background: rgba(37, 37, 65, 0.8);
+    transform: translateX(5px);
+}
+
+/* Social Section */
+.social-section {
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(37, 37, 65, 0.3);
+    border-radius: 15px;
+}
+
+.social-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    padding: 10px 20px;
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-light);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.social-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
+}
+
+/* Impact Cards */
+.impact-section {
+    margin: 40px 0;
+}
+
+.impact-card {
+    background: rgba(37, 37, 65, 0.5);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid var(--border-color);
+    text-align: left;
+}
+
+.impact-card.special {
+    border-color: var(--secondary-color);
+    background: linear-gradient(135deg, rgba(255, 0, 255, 0.1), rgba(124, 58, 237, 0.1));
+}
+
+.impact-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 15px;
+    background: var(--bg-input);
+    border-radius: 10px;
+}
+
+.stat-value {
+    font-size: 2em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: var(--text-muted);
+}
+
+.donation-summary {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.donation-amount {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.amount {
+    font-size: 3em;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-shadow: 0 0 20px var(--glow-color);
+}
+
+.frequency {
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.impact-details {
+    margin: 20px 0;
+}
+
+.impact-details p {
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+.concrete-impact {
+    background: rgba(16, 185, 129, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid var(--success-color);
+}
+
+.anonyme-notice {
+    background: rgba(124, 58, 237, 0.2);
+    padding: 10px;
+    border-radius: 8px;
+    font-style: italic;
+}
+
+.goal-progress {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+.goal-progress h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: var(--bg-input);
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 20px 0;
+    border: 2px solid var(--border-color);
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success-color), var(--primary-color));
+    border-radius: 15px;
+    transition: width 1s ease-out;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+.progress-text {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9em;
+}
+
+.volunteer-profile {
+    margin: 20px 0;
+}
+
+.profile-section {
+    margin: 20px 0;
+}
+
+.profile-section h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.badges-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 15px;
+    background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.volunteer-impact ul,
+.transparency-section ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.volunteer-impact li,
+.transparency-section li {
+    padding: 10px 0;
+    padding-left: 30px;
+    position: relative;
+}
+
+.volunteer-impact li:before,
+.transparency-section li:before {
+    content: "▸";
+    position: absolute;
+    left: 10px;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border: none;
+    font-size: 1em;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-light);
+    border: 2px solid var(--border-color);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+}
+
+.footer .small {
+    font-size: 0.9em;
+    margin-top: 10px;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    .axolotl {
+        font-size: 2em;
+    }
+
+    .main-content,
+    .confirmation-card {
+        padding: 25px;
+    }
+
+    .form-section {
+        padding: 20px;
+    }
+
+    .montant-buttons {
+        flex-direction: column;
+    }
+
+    .montant-btn {
+        width: 100%;
+    }
+
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+
+    .social-links {
+        flex-direction: column;
+    }
+
+    .social-btn {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .amount {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 25px 15px;
+    }
+
+    .header h1 {
+        font-size: 1.5em;
+    }
+
+    .intro-text h2 {
+        font-size: 1.3em;
+    }
+
+    .confirmation-message h2 {
+        font-size: 1.6em;
+    }
+}

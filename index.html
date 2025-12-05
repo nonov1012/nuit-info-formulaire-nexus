@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Connecté - Portail d'Intention</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="axolotl">🦎</span>
+                <h1>Le Nexus Connecté</h1>
+            </div>
+            <p class="tagline">L'Écho Personnalisé - Nuit de l'Info 2025 🌃</p>
+        </header>
+
+        <main class="main-content">
+            <div class="intro-text">
+                <h2>Salutations, voyageur des flux de données ! 🚀</h2>
+                <p>Je suis <strong>Axolotl</strong>, gardien du Nexus. Choisis ta mission et forge ta connexion avec notre communauté !</p>
+            </div>
+
+            <form id="nexusForm" class="nexus-form">
+                <!-- Sélection de la Mission -->
+                <div class="form-section mission-selector">
+                    <label for="mission" class="form-label">
+                        <span class="icon">🎯</span>
+                        Sélectionne ta Mission
+                    </label>
+                    <select id="mission" name="mission" required class="form-select">
+                        <option value="">-- Choisis ta voie --</option>
+                        <option value="contact">📞 Établir le Contact</option>
+                        <option value="don">💰 Offrir un Don</option>
+                        <option value="benevolat">🛡️ Rejoindre la Guilde des Bénévoles</option>
+                        <option value="info">❓ Demander des Informations</option>
+                    </select>
+                </div>
+
+                <!-- Informations de base (communes à toutes les missions) -->
+                <div id="commonFields" class="form-section hidden">
+                    <h3 class="section-title">Tes Coordonnées</h3>
+
+                    <div class="form-group">
+                        <label for="nom" class="form-label">
+                            <span class="icon">👤</span>
+                            Nom d'Utilisateur
+                        </label>
+                        <input type="text" id="nom" name="nom" required class="form-input" placeholder="Entre ton nom...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <span class="icon">📧</span>
+                            Canal de Communication (Email)
+                        </label>
+                        <input type="email" id="email" name="email" required class="form-input" placeholder="ton.email@exemple.fr">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tel" class="form-label">
+                            <span class="icon">📱</span>
+                            Terminal Mobile (optionnel)
+                        </label>
+                        <input type="tel" id="tel" name="tel" class="form-input" placeholder="+33 6 12 34 56 78">
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques : Contact -->
+                <div id="contactFields" class="form-section dynamic-section hidden">
+                    <h3 class="section-title">📞 Mission : Contact</h3>
+
+                    <div class="form-group">
+                        <label for="sujet" class="form-label">
+                            <span class="icon">📋</span>
+                            Sujet de ta requête
+                        </label>
+                        <select id="sujet" name="sujet" class="form-select">
+                            <option value="general">Question générale</option>
+                            <option value="technique">Problème technique</option>
+                            <option value="partenariat">Proposition de partenariat</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">
+                            <span class="icon">💬</span>
+                            Ton Message
+                        </label>
+                        <textarea id="message" name="message" rows="6" class="form-textarea" placeholder="Exprime-toi librement..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urgence" class="form-label">
+                            <span class="icon">⚡</span>
+                            Niveau d'urgence
+                        </label>
+                        <select id="urgence" name="urgence" class="form-select">
+                            <option value="normal">Normal</option>
+                            <option value="important">Important</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques : Don -->
+                <div id="donFields" class="form-section dynamic-section hidden">
+                    <h3 class="section-title">💰 Mission : Don de Ressources</h3>
+
+                    <div class="form-group">
+                        <label for="montant" class="form-label">
+                            <span class="icon">💲</span>
+                            Montant de la Contribution
+                        </label>
+                        <div class="montant-buttons">
+                            <button type="button" class="montant-btn" data-montant="10">10€</button>
+                            <button type="button" class="montant-btn" data-montant="25">25€</button>
+                            <button type="button" class="montant-btn" data-montant="50">50€</button>
+                            <button type="button" class="montant-btn" data-montant="100">100€</button>
+                            <button type="button" class="montant-btn" data-montant="autre">Autre</button>
+                        </div>
+                        <input type="number" id="montant" name="montant" min="1" class="form-input hidden" placeholder="Montant personnalisé en €">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recurrence" class="form-label">
+                            <span class="icon">🔄</span>
+                            Récurrence
+                        </label>
+                        <select id="recurrence" name="recurrence" class="form-select">
+                            <option value="ponctuel">Don ponctuel</option>
+                            <option value="mensuel">Don mensuel</option>
+                            <option value="annuel">Don annuel</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projet" class="form-label">
+                            <span class="icon">🎯</span>
+                            Projet à soutenir (optionnel)
+                        </label>
+                        <select id="projet" name="projet" class="form-select">
+                            <option value="general">Soutien général</option>
+                            <option value="projet2025">Projet Nexus 2025</option>
+                            <option value="education">Programme Éducation</option>
+                            <option value="environnement">Initiative Environnementale</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="anonyme" name="anonyme" class="form-checkbox">
+                            <span>Don anonyme (ton nom ne sera pas publié)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques : Bénévolat -->
+                <div id="benevolatFields" class="form-section dynamic-section hidden">
+                    <h3 class="section-title">🛡️ Mission : Guilde des Bénévoles</h3>
+
+                    <div class="form-group">
+                        <label for="competences" class="form-label">
+                            <span class="icon">⚔️</span>
+                            Tes Compétences
+                        </label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="competences[]" value="dev" class="form-checkbox">
+                                <span>💻 Développement</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="competences[]" value="design" class="form-checkbox">
+                                <span>🎨 Design</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="competences[]" value="communication" class="form-checkbox">
+                                <span>📣 Communication</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="competences[]" value="event" class="form-checkbox">
+                                <span>🎪 Organisation d'événements</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="competences[]" value="autre" class="form-checkbox">
+                                <span>🌟 Autre</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="disponibilite" class="form-label">
+                            <span class="icon">⏰</span>
+                            Disponibilité
+                        </label>
+                        <select id="disponibilite" name="disponibilite" class="form-select">
+                            <option value="quelques-heures">Quelques heures par mois</option>
+                            <option value="regulier">Engagement régulier (hebdomadaire)</option>
+                            <option value="ponctuel">Événements ponctuels</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience" class="form-label">
+                            <span class="icon">🏆</span>
+                            Expérience antérieure (optionnel)
+                        </label>
+                        <textarea id="experience" name="experience" rows="4" class="form-textarea" placeholder="Décris tes expériences précédentes..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motivation" class="form-label">
+                            <span class="icon">❤️</span>
+                            Pourquoi veux-tu nous rejoindre ?
+                        </label>
+                        <textarea id="motivation" name="motivation" rows="4" class="form-textarea" placeholder="Partage ta motivation..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques : Informations -->
+                <div id="infoFields" class="form-section dynamic-section hidden">
+                    <h3 class="section-title">❓ Mission : Demande d'Informations</h3>
+
+                    <div class="form-group">
+                        <label for="categorieInfo" class="form-label">
+                            <span class="icon">📚</span>
+                            Catégorie d'information
+                        </label>
+                        <select id="categorieInfo" name="categorieInfo" class="form-select">
+                            <option value="association">À propos de l'association</option>
+                            <option value="projets">Nos projets</option>
+                            <option value="benevolat">Devenir bénévole</option>
+                            <option value="dons">Faire un don</option>
+                            <option value="partenariat">Partenariats</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="question" class="form-label">
+                            <span class="icon">💭</span>
+                            Ta Question
+                        </label>
+                        <textarea id="question" name="question" rows="6" class="form-textarea" placeholder="Pose ta question..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preference" class="form-label">
+                            <span class="icon">📮</span>
+                            Mode de réponse préféré
+                        </label>
+                        <select id="preference" name="preference" class="form-select">
+                            <option value="email">Email</option>
+                            <option value="telephone">Téléphone</option>
+                            <option value="indifferent">Indifférent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Protection anti-spam -->
+                <div id="captchaSection" class="form-section hidden">
+                    <div class="form-group">
+                        <label for="captcha" class="form-label">
+                            <span class="icon">🔒</span>
+                            Protection Anti-Spam : <span id="captchaQuestion"></span>
+                        </label>
+                        <input type="text" id="captcha" name="captcha" required class="form-input" placeholder="Ta réponse...">
+                    </div>
+                </div>
+
+                <!-- Bouton de soumission -->
+                <div class="form-actions hidden" id="formActions">
+                    <button type="submit" class="submit-btn">
+                        <span class="icon">🚀</span>
+                        Lancer la Mission
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="footer">
+            <p>🌐 Le Nexus - Année du Cycle 2025 | Propulsé par le Code Éternel ⚡</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
